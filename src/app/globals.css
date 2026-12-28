@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-barlow);
+  --font-cond: var(--font-barlow-condensed);
+  --color-ink: #16222c;
+  --color-soft: #52626f;
+  --color-line: #d3dbe1;
+  --color-panel: #f3f6f8;
+  --color-field: #ffffff;
+  --color-wash: #e4eaee;
+  --color-pick: #bf3c05;
+  --color-pick-wash: #fdeade;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  font-family: var(--font-barlow), system-ui, sans-serif;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pick);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #ffd0b3;
+}
+
+/* Fond de la scène : un dégradé clair pour que les pièces noires restent lisibles. */
+.stage {
+  background: radial-gradient(120% 90% at 50% 38%, #eff3f5 0%, #d5dde3 55%, #b7c3cc 100%);
+}
+
+.scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #b4c0c9 transparent;
+}
+
+/* Repères numérotés posés sur la scène. */
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid #16222c;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #16222c;
+  font: 600 13px/20px var(--font-barlow-condensed), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.pin:hover {
+  background: var(--color-pick-wash);
+}
+
+.pin[data-active="true"] {
+  z-index: 1;
+  border-color: var(--color-pick);
+  background: var(--color-pick);
+  color: #ffffff;
+}
+
+/* Curseurs */
+.range {
+  --fill: 0%;
+  appearance: none;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--color-ink) var(--fill), #c0cbd3 var(--fill));
+}
+
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--color-ink) var(--fill), #c0cbd3 var(--fill));
+}
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.range:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
